@@ -107,7 +107,8 @@ button.edit:hover, button.del:hover, button.save:hover, button.cancel:hover { ba
 /* 新增表单 */
 .add-form {
   background: var(--card); padding: 16px 18px; border-radius: 12px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.05); margin-top: 16px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.1); margin-top: 16px;
+  position: sticky; bottom: 0; z-index: 10;
 }
 .add-form h2 { margin: 0 0 12px; font-size: 16px; }
 .add-form .row { display: flex; gap: 10px; flex-wrap: nowrap; }
