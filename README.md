@@ -8,9 +8,11 @@
 
 - 邮箱 + 密码登录（账户由后台手动创建）
 - 按月份浏览账单，支持上 / 下月切换
+- 记录按日期、创建时间倒序显示（同一天最新添加的在前）
 - 查看本月合计金额
-- 新增、编辑、删除每一笔收支记录
-- 预设分类：餐饮、交通、购物、居住、娱乐、医疗、教育、工资、其他
+- 新增、编辑、删除每一笔收支记录；三天前的数据自动锁定，不可修改或删除
+- 预设分类在下拉框和账单表格中均带图标，当前顺序：超市/买菜/水果、充电、药品、餐饮、交通、学校餐费、日用品、零花、快递费、停车/洗车、文具、图书、电影、衣服鞋包、礼品（可在 `static/app.js` 的 `CATEGORIES` 调整）
+- 页面不展示“修改人”，数据库仍会写入 `last_editor`
 
 ## 技术栈
 
@@ -27,7 +29,7 @@
 | `static/styles.css` | 样式 |
 | `static/app.js` | 认证、月份导航、记录的增删改与渲染 |
 | `static/config.js` | Supabase 连接配置与安全模型说明（需自行修改） |
-| `favicon.ico` | 站点图标（金色五角星） |
+| `favorite.ico` | 站点图标（金色五角星） |
 | `CNAME` | 自定义域名（GitHub Pages 部署用） |
 
 ## 本地运行
@@ -53,6 +55,7 @@ python3 -m http.server 8000
      category character varying(10) not null,
      description text null,
      transaction_date date not null default CURRENT_DATE,
+     last_editor character varying(255) null,
      created_at timestamptz null default now(),
      constraint transactions_pkey primary key (id)
    );

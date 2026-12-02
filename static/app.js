@@ -2,7 +2,7 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const CATEGORIES = {
-  "超市/买菜/水果": "🛒",
+  "超市/买菜/水果": "🧺",
   "充电": "🔋",
   "药品": "💊",
   "餐饮": "🍜",
