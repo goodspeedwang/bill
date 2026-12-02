@@ -1,7 +1,27 @@
 // 记账本 —— 纯静态前端 + Supabase Auth（邮箱密码），依赖 config.js
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const CATEGORIES = ["交通", "图书", "超市/买菜/水果", "餐饮", "衣服鞋包", "药品", "文具", "电影", "快递费", "日用品", "停车/洗车", "礼品", "学校餐费", "零花", "充电"];
+const CATEGORIES = {
+  "餐饮": "🍜",
+  "超市/买菜/水果": "🛒",
+  "交通": "🚗",
+  "学校餐费": "🍱",
+  "日用品": "🧴",
+  "零花": "💰",
+  "快递费": "📦",
+  "停车/洗车": "🅿️",
+  "充电": "🔋",
+  "药品": "💊",
+  "文具": "✏️",
+  "图书": "📚",
+  "电影": "🎬",
+  "衣服鞋包": "👕",
+  "礼品": "🎁",
+};
+function categoryLabel(category) {
+  const icon = CATEGORIES[category];
+  return icon ? `${icon} ${category}` : category;
+}
 
 
 // 操作列图标（SVG，省空间且跨平台一致）
@@ -96,13 +116,13 @@ function initApp() {
   appReady = true;
 
   const sel = $("f_category");
-  CATEGORIES.forEach((c) => {
+  Object.keys(CATEGORIES).forEach((c) => {
     const o = document.createElement("option");
-    o.value = c; o.textContent = c;
+    o.value = c; o.textContent = categoryLabel(c);
     sel.appendChild(o);
   });
   const savedCat = localStorage.getItem("lastCategory");
-  if (savedCat && CATEGORIES.includes(savedCat)) sel.value = savedCat;
+  if (savedCat && Object.prototype.hasOwnProperty.call(CATEGORIES, savedCat)) sel.value = savedCat;
   sel.addEventListener("change", () => localStorage.setItem("lastCategory", sel.value));
   $("f_date").value = todayStr();
 
@@ -153,7 +173,8 @@ async function loadMonth() {
     .select("*")
     .gte("transaction_date", start)
     .lte("transaction_date", end)
-    .order("transaction_date", { ascending: false });
+    .order("transaction_date", { ascending: false })
+    .order("created_at", { ascending: false });
 
   if (error) { alert("加载失败：" + error.message); return; }
   renderRows(data || []);
@@ -173,21 +194,19 @@ function renderRow(r) {
   if (editingId === r.id) {
     tr.innerHTML = `
       <td><input type="date" class="e_date" value="${esc(r.transaction_date)}"></td>
-      <td><select class="e_category">${CATEGORIES.map((c) =>
-        `<option ${c === r.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></td>
+      <td><select class="e_category">${Object.keys(CATEGORIES).map((c) =>
+        `<option value="${esc(c)}" ${c === r.category ? "selected" : ""}>${esc(categoryLabel(c))}</option>`).join("")}</select></td>
       <td class="num"><input type="number" step="0.01" min="0.01" class="e_amount" value="${esc(r.amount)}"></td>
       <td class="desc"><input type="text" class="e_desc" value="${esc(r.description)}"></td>
-      <td>${esc(r.last_editor || "")}</td>
       <td><span class="actions"><button class="save" title="保存" aria-label="保存">${ICON_CHECK}</button><button class="cancel" title="取消" aria-label="取消">${ICON_CLOSE}</button></span></td>`;
     tr.querySelector(".save").onclick = () => onSave(r, tr);
     tr.querySelector(".cancel").onclick = () => { editingId = null; loadMonth(); };
   } else {
     tr.innerHTML = `
       <td>${esc(r.transaction_date)}</td>
-      <td>${esc(r.category)}</td>
+      <td>${esc(categoryLabel(r.category))}</td>
       <td class="num">${Number(r.amount).toFixed(2)}</td>
       <td class="desc">${esc(r.description)}</td>
-      <td>${esc(r.last_editor || "")}</td>
       <td><span class="actions">${
         isLocked(r.transaction_date)
           ? `<span class="lock" title="三天前的数据不可修改">已锁定</span>`
