@@ -76,6 +76,7 @@ body {
   font-size: 14px;
 }
 .txn-table th { background: #fafbfc; color: var(--muted); font-weight: 600; }
+.txn-table tr.day-divider td { border-top: 2px solid #aab1bb; }
 .txn-table tr:last-child td { border-bottom: none; }
 .txn-table .num { text-align: right; }
 .txn-table th:first-child, .txn-table td:first-child { width: 1%; white-space: nowrap; }

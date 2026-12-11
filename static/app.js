@@ -184,7 +184,14 @@ function renderRows(rows) {
   const body = $("txnBody");
   body.innerHTML = "";
   let total = 0;
-  rows.forEach((r) => { total += Number(r.amount); body.appendChild(renderRow(r)); });
+  let prevDate = null;
+  rows.forEach((r, i) => {
+    total += Number(r.amount);
+    const tr = renderRow(r);
+    if (i > 0 && r.transaction_date !== prevDate) tr.classList.add("day-divider");
+    body.appendChild(tr);
+    prevDate = r.transaction_date;
+  });
   $("monthTotal").textContent = total.toFixed(2);
   $("emptyHint").classList.toggle("hidden", rows.length > 0);
 }
