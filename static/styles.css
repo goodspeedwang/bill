@@ -131,6 +131,12 @@ button.edit:hover, button.del:hover, button.save:hover, button.cancel:hover { ba
 }
 .share-bar span { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
 .share-num { color: var(--muted); font-size: 13px; min-width: 40px; text-align: right; }
+.report-table tfoot td {
+  background: #eef3ff; font-weight: 700;
+  border-top: 2px solid var(--primary);
+}
+.report-table tfoot .category { color: var(--primary); }
+.report-table tfoot .share-num { color: var(--primary); font-size: 14px; font-weight: 700; }
 
 /* 新增表单 */
 .add-form {

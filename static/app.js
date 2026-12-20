@@ -277,6 +277,8 @@ async function loadReport() {
   const token = ++reportLoadToken;
   $("reportTotal").textContent = "0.00";
   $("reportBody").innerHTML = "";
+  $("reportFooterCount").textContent = "0";
+  $("reportFooterAmount").textContent = "0.00";
   $("reportEmpty").classList.add("hidden");
   renderMonthOptions();
   try {
@@ -307,6 +309,8 @@ function renderReportRows(rows) {
     byCategory.set(category, item);
   });
   $("reportTotal").textContent = total.toFixed(2);
+  $("reportFooterCount").textContent = rows.length;
+  $("reportFooterAmount").textContent = total.toFixed(2);
 
   const body = $("reportBody");
   body.innerHTML = "";
