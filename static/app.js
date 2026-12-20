@@ -63,6 +63,24 @@ function reportHashMonth() {
   return m >= 1 && m <= 12 ? { year: Number(match[1]), month: m } : null;
 }
 
+// 全局委托：不依赖 initApp 是否执行过，入口点击始终有效
+document.addEventListener("click", (e) => {
+  if (!e.target.closest) return;
+  const el = e.target.closest("#monthTotalBtn, #reportBack");
+  if (!el) return;
+  if (el.id === "monthTotalBtn") openReport(viewYear, viewMonth);
+  else backToMain();
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id !== "reportMonthSelect" || !e.target.value) return;
+  const [y, m] = e.target.value.split("-").map(Number);
+  openReport(y, m);
+});
+window.addEventListener("hashchange", () => {
+  if (!currentUser) return;
+  if (isReportHash()) showReport(); else showMain();
+});
+
 // 自定义确认弹窗，返回 Promise<boolean>
 function showConfirm(text) {
   return new Promise((resolve) => {
@@ -158,17 +176,6 @@ function initApp() {
   $("prevMonth").onclick = () => shiftMonth(-1);
   $("nextMonth").onclick = () => shiftMonth(1);
   $("addForm").onsubmit = onAdd;
-  $("monthTotalBtn").onclick = () => openReport(viewYear, viewMonth);
-  $("reportBack").onclick = () => { location.hash = ""; };
-  $("reportMonthSelect").onchange = (e) => {
-    if (!e.target.value) return;
-    const [y, m] = e.target.value.split("-").map(Number);
-    openReport(y, m);
-  };
-  window.addEventListener("hashchange", () => {
-    if (!currentUser) return;
-    if (isReportHash()) showReport(); else showMain();
-  });
 }
 
 // 登录态变化时自动切换界面
@@ -199,14 +206,25 @@ function renderMonthLabel() {
 // ---------- 月度报表 ----------
 function openReport(y, m) {
   const target = `#report/${monthKey(y, m)}`;
-  if (location.hash === target) showReport();
-  else location.hash = target;
+  if (location.hash !== target) {
+    try { history.pushState(null, "", target); }
+    catch { location.hash = target; }
+  }
+  showReport();
+}
+function backToMain() {
+  try { history.replaceState(null, "", location.pathname + location.search); }
+  catch { location.hash = ""; }
+  showMain();
 }
 
 async function showReport() {
   const target = reportHashMonth();
   if (!target) {
-    location.hash = `#report/${monthKey(viewYear, viewMonth)}`;
+    const fallback = `#report/${monthKey(viewYear, viewMonth)}`;
+    try { history.replaceState(null, "", fallback); }
+    catch { location.hash = fallback; }
+    showReport();
     return;
   }
   reportYear = target.year;
