@@ -28,7 +28,7 @@
         <span id="monthLabel"></span>
         <button id="nextMonth" aria-label="下一月">›</button>
       </div>
-      <div class="summary">本月合计：<span id="monthTotal">0.00</span></div>
+      <div class="summary">本月合计：<button id="monthTotalBtn" class="summary-link" type="button" title="查看月度报表"><span id="monthTotal">0.00</span></button></div>
       <div class="user">
         <span id="userEmail" class="user-email"></span>
         <button id="logoutBtn" class="link">退出</button>
@@ -60,6 +60,39 @@
       </div>
     </form>
   </div>
+
+  <!-- 月度报表 -->
+  <section id="report" class="app report hidden">
+    <header class="topbar">
+      <div class="month-nav">
+        <button id="reportBack" class="link back-link" type="button">‹ 返回账单</button>
+        <span id="reportMonthLabel" class="report-title"></span>
+      </div>
+      <div class="summary">合计：<span id="reportTotal">0.00</span></div>
+      <div class="user">
+        <span id="reportUserEmail" class="user-email"></span>
+        <button id="reportLogoutBtn" class="link">退出</button>
+      </div>
+    </header>
+
+    <div class="report-toolbar">
+      <label for="reportMonthSelect">切换月份</label>
+      <select id="reportMonthSelect"></select>
+    </div>
+
+    <table class="txn-table report-table">
+      <thead>
+        <tr>
+          <th>分类</th>
+          <th class="num">笔数</th>
+          <th class="num">金额</th>
+          <th class="share">占比</th>
+        </tr>
+      </thead>
+      <tbody id="reportBody"></tbody>
+    </table>
+    <p id="reportEmpty" class="empty hidden"></p>
+  </section>
 
   <!-- 删除确认弹窗 -->
   <div id="confirmDialog" class="modal hidden">

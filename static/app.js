@@ -36,6 +36,11 @@ let viewYear, viewMonth; // viewMonth: 1-12
 let editingId = null;
 let appReady = false;
 let currentUser = null; // 当前登录用户（含 email）
+let reportYear, reportMonth;
+let reportRowsCache = null;
+let reportMonths = [];
+let reportMonthsDirty = true;
+let reportLoadToken = 0;
 
 // ---------- 工具 ----------
 function pad(n) { return n < 10 ? "0" + n : "" + n; }
@@ -47,6 +52,15 @@ function esc(s) {
   return (s == null ? "" : String(s)).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
   );
+}
+function monthKey(y, m) { return `${y}-${pad(m)}`; }
+function monthText(y, m) { return `${y} 年 ${m} 月`; }
+function isReportHash() { return location.hash.startsWith("#report"); }
+function reportHashMonth() {
+  const match = location.hash.match(/^#report\/(\d{4})-(\d{1,2})$/);
+  if (!match) return null;
+  const m = Number(match[2]);
+  return m >= 1 && m <= 12 ? { year: Number(match[1]), month: m } : null;
 }
 
 // 自定义确认弹窗，返回 Promise<boolean>
@@ -104,14 +118,22 @@ async function signOut() {
 
 function showAuth() {
   $("app").classList.add("hidden");
+  $("report").classList.add("hidden");
   $("auth").classList.remove("hidden");
+}
+function showMain() {
+  $("report").classList.add("hidden");
+  $("app").classList.remove("hidden");
 }
 function enterApp() {
   $("auth").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("userEmail").textContent = currentUser ? (currentUser.email || "") : "";
+  const userEmail = currentUser ? (currentUser.email || "") : "";
+  $("userEmail").textContent = userEmail;
+  $("reportUserEmail").textContent = userEmail;
   $("logoutBtn").onclick = signOut;
+  $("reportLogoutBtn").onclick = signOut;
   if (!appReady) initApp();
+  if (isReportHash()) showReport(); else showMain();
 }
 function initApp() {
   appReady = true;
@@ -136,6 +158,17 @@ function initApp() {
   $("prevMonth").onclick = () => shiftMonth(-1);
   $("nextMonth").onclick = () => shiftMonth(1);
   $("addForm").onsubmit = onAdd;
+  $("monthTotalBtn").onclick = () => openReport(viewYear, viewMonth);
+  $("reportBack").onclick = () => { location.hash = ""; };
+  $("reportMonthSelect").onchange = (e) => {
+    if (!e.target.value) return;
+    const [y, m] = e.target.value.split("-").map(Number);
+    openReport(y, m);
+  };
+  window.addEventListener("hashchange", () => {
+    if (!currentUser) return;
+    if (isReportHash()) showReport(); else showMain();
+  });
 }
 
 // 登录态变化时自动切换界面
@@ -161,6 +194,124 @@ function shiftMonth(d) {
 }
 function renderMonthLabel() {
   $("monthLabel").textContent = `${viewYear} 年 ${viewMonth} 月`;
+}
+
+// ---------- 月度报表 ----------
+function openReport(y, m) {
+  const target = `#report/${monthKey(y, m)}`;
+  if (location.hash === target) showReport();
+  else location.hash = target;
+}
+
+async function showReport() {
+  const target = reportHashMonth();
+  if (!target) {
+    location.hash = `#report/${monthKey(viewYear, viewMonth)}`;
+    return;
+  }
+  reportYear = target.year;
+  reportMonth = target.month;
+  $("report").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  $("reportMonthLabel").textContent = monthText(reportYear, reportMonth);
+  await loadReport();
+}
+
+async function ensureReportData() {
+  if (!reportMonthsDirty && reportRowsCache) return;
+  const { data, error } = await sb
+    .from("transactions")
+    .select("transaction_date, amount, category");
+  if (error) throw error;
+  reportRowsCache = data || [];
+  const totals = new Map();
+  reportRowsCache.forEach((r) => {
+    const amount = Number(r.amount) || 0;
+    if (!amount || !r.transaction_date) return;
+    const key = String(r.transaction_date).slice(0, 7);
+    totals.set(key, (totals.get(key) || 0) + amount);
+  });
+  reportMonths = Array.from(totals, ([key, total]) => {
+    const [y, m] = key.split("-").map(Number);
+    return { year: y, month: m, total };
+  }).sort((a, b) => b.year - a.year || b.month - a.month);
+  reportMonthsDirty = false;
+}
+
+function renderMonthOptions() {
+  const sel = $("reportMonthSelect");
+  sel.innerHTML = "";
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "选择有记录的月份";
+  placeholder.disabled = true;
+  sel.appendChild(placeholder);
+  reportMonths.forEach((item) => {
+    const o = document.createElement("option");
+    o.value = monthKey(item.year, item.month);
+    o.textContent = `${monthText(item.year, item.month)}（${item.total.toFixed(2)}）`;
+    sel.appendChild(o);
+  });
+  const key = monthKey(reportYear, reportMonth);
+  sel.value = reportMonths.some((item) => monthKey(item.year, item.month) === key) ? key : "";
+}
+
+async function loadReport() {
+  const token = ++reportLoadToken;
+  $("reportTotal").textContent = "0.00";
+  $("reportBody").innerHTML = "";
+  $("reportEmpty").classList.add("hidden");
+  renderMonthOptions();
+  try {
+    await ensureReportData();
+    if (token !== reportLoadToken) return;
+    renderMonthOptions();
+    const key = monthKey(reportYear, reportMonth);
+    const rows = (reportRowsCache || []).filter(
+      (r) => r.transaction_date && String(r.transaction_date).slice(0, 7) === key
+    );
+    renderReportRows(rows);
+  } catch (err) {
+    if (token !== reportLoadToken) return;
+    alert("报表加载失败：" + err.message);
+  }
+}
+
+function renderReportRows(rows) {
+  const byCategory = new Map();
+  let total = 0;
+  rows.forEach((r) => {
+    const amount = Number(r.amount) || 0;
+    total += amount;
+    const category = r.category || "未分类";
+    const item = byCategory.get(category) || { amount: 0, count: 0 };
+    item.amount += amount;
+    item.count += 1;
+    byCategory.set(category, item);
+  });
+  $("reportTotal").textContent = total.toFixed(2);
+
+  const body = $("reportBody");
+  body.innerHTML = "";
+  if (!rows.length) {
+    $("reportEmpty").textContent = `${monthText(reportYear, reportMonth)}暂无消费记录。`;
+    $("reportEmpty").classList.remove("hidden");
+    return;
+  }
+  $("reportEmpty").classList.add("hidden");
+
+  Array.from(byCategory, ([category, item]) => ({ category, ...item }))
+    .sort((a, b) => b.amount - a.amount)
+    .forEach((item) => {
+      const pct = total ? (item.amount / total) * 100 : 0;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="category">${esc(categoryLabel(item.category))}</td>
+        <td class="num">${item.count}</td>
+        <td class="num">${item.amount.toFixed(2)}</td>
+        <td class="share"><div class="share-cell"><div class="share-bar"><span style="width:${pct.toFixed(1)}%"></span></div><span class="share-num">${pct.toFixed(1)}%</span></div></td>`;
+      body.appendChild(tr);
+    });
 }
 
 // ---------- 加载与渲染 ----------
@@ -244,6 +395,7 @@ async function onAdd(e) {
   $("f_amount").value = "";
   $("f_desc").value = "";
   $("f_date").value = todayStr();
+  reportMonthsDirty = true;
   loadMonth();
 }
 
@@ -264,6 +416,7 @@ async function onSave(r, tr) {
   const { error } = await sb.from("transactions").update(payload).eq("id", r.id);
   if (error) { alert("保存失败：" + error.message); return; }
   editingId = null;
+  reportMonthsDirty = true;
   loadMonth();
 }
 
@@ -275,5 +428,6 @@ async function onDelete(r) {
   if (!(await showConfirm("确定删除这笔记录？"))) return;
   const { error } = await sb.from("transactions").delete().eq("id", r.id);
   if (error) { alert("删除失败：" + error.message); return; }
+  reportMonthsDirty = true;
   loadMonth();
 }

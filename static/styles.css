@@ -62,6 +62,13 @@ body {
 .month-nav button:hover { border-color: var(--primary); color: var(--primary); }
 .summary { font-size: 15px; color: var(--muted); }
 .summary span { color: var(--text); font-weight: 700; font-size: 18px; margin-left: 4px; }
+.summary-link {
+  background: none; border: none; padding: 0; margin-left: 4px;
+  font: inherit; color: var(--text); cursor: pointer;
+  border-bottom: 1px dashed var(--muted);
+}
+.summary-link:hover { color: var(--primary); border-bottom-color: var(--primary); }
+.summary-link span { margin-left: 0; }
 .link { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; }
 .link:hover { color: var(--text); }
 .user { display: flex; align-items: center; gap: 12px; }
@@ -105,6 +112,32 @@ button.edit:hover, button.del:hover, button.save:hover, button.cancel:hover { ba
 
 .empty { text-align: center; color: var(--muted); padding: 24px; }
 
+/* 月度报表 */
+.month-nav .back-link {
+  width: auto; height: auto; border: none; background: none; color: var(--muted);
+  font-size: 14px; padding: 0;
+}
+.month-nav .back-link:hover { color: var(--primary); }
+.report-title { min-width: 140px; }
+.report-toolbar {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); padding: 12px 18px; border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05); margin-bottom: 16px;
+}
+.report-toolbar label { font-size: 14px; color: var(--muted); }
+.report-toolbar select {
+  padding: 8px 10px; font-size: 14px; border: 1px solid var(--border);
+  border-radius: 8px; background: #fff; color: var(--text); min-width: 190px;
+}
+.report-table .category { font-weight: 600; }
+.report-table .share { width: 28%; }
+.share-cell { display: flex; align-items: center; gap: 8px; }
+.share-bar {
+  flex: 1; height: 6px; background: #edf1f7; border-radius: 999px; overflow: hidden;
+}
+.share-bar span { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
+.share-num { color: var(--muted); font-size: 13px; min-width: 40px; text-align: right; }
+
 /* 新增表单 */
 .add-form {
   background: var(--card); padding: 16px 18px; border-radius: 12px;
@@ -137,6 +170,11 @@ button.edit:hover, button.del:hover, button.save:hover, button.cancel:hover { ba
   .summary span { font-size: 16px; }
   .user { display: none; }
   .user-email { max-width: none; }
+  .report-title { min-width: 0; }
+  .report-toolbar { padding: 12px 14px; flex-wrap: wrap; }
+  .report-toolbar select { width: 100%; min-width: 0; }
+  .share-cell { min-width: 90px; }
+  .share-num { min-width: 36px; }
 
   /* 小屏也保留说明列，压缩字号和内边距腾空间 */
   .txn-table th, .txn-table td { padding: 8px 5px; font-size: 12px; }
