@@ -231,7 +231,6 @@ async function showReport() {
   reportMonth = target.month;
   $("report").classList.remove("hidden");
   $("app").classList.add("hidden");
-  $("reportMonthLabel").textContent = monthText(reportYear, reportMonth);
   await loadReport();
 }
 
