@@ -33,6 +33,8 @@ const ICON_CLOSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
 
 const $ = (id) => document.getElementById(id);
 let viewYear, viewMonth; // viewMonth: 1-12
+let monthRows = []; // 当前月份从数据库加载的全部记录
+let categoryFilter = ""; // 表头分类筛选，空字符串表示全部分类
 let editingId = null;
 let appReady = false;
 let currentUser = null; // 当前登录用户（含 email）
@@ -166,6 +168,21 @@ function initApp() {
   if (savedCat && Object.prototype.hasOwnProperty.call(CATEGORIES, savedCat)) sel.value = savedCat;
   sel.addEventListener("change", () => localStorage.setItem("lastCategory", sel.value));
   $("f_date").value = todayStr();
+
+  const filterSel = $("categoryFilter");
+  const allOpt = document.createElement("option");
+  allOpt.value = "";
+  allOpt.textContent = "全部分类";
+  filterSel.appendChild(allOpt);
+  Object.keys(CATEGORIES).forEach((c) => {
+    const o = document.createElement("option");
+    o.value = c; o.textContent = categoryLabel(c);
+    filterSel.appendChild(o);
+  });
+  filterSel.addEventListener("change", () => {
+    categoryFilter = filterSel.value;
+    renderRows(visibleRows());
+  });
 
   const now = new Date();
   viewYear = now.getFullYear();
@@ -350,7 +367,12 @@ async function loadMonth() {
     .order("created_at", { ascending: false });
 
   if (error) { alert("加载失败：" + error.message); return; }
-  renderRows(data || []);
+  monthRows = data || [];
+  renderRows(visibleRows());
+}
+
+function visibleRows() {
+  return categoryFilter ? monthRows.filter((r) => r.category === categoryFilter) : monthRows;
 }
 
 function renderRows(rows) {
@@ -365,8 +387,15 @@ function renderRows(rows) {
     body.appendChild(tr);
     prevDate = r.transaction_date;
   });
+  $("summaryLabel").textContent = categoryFilter ? "分类合计：" : "本月合计：";
   $("monthTotal").textContent = total.toFixed(2);
-  $("emptyHint").classList.toggle("hidden", rows.length > 0);
+  const emptyHint = $("emptyHint");
+  emptyHint.classList.toggle("hidden", rows.length > 0);
+  if (!rows.length) {
+    emptyHint.textContent = categoryFilter
+      ? `${categoryLabel(categoryFilter)}本月没有记录，可在「分类」下拉框选择全部分类。`
+      : "本月还没有记录，在下面添加第一笔吧。";
+  }
 }
 
 function renderRow(r) {
@@ -416,6 +445,10 @@ async function onAdd(e) {
   $("f_amount").value = "";
   $("f_desc").value = "";
   $("f_date").value = todayStr();
+  if (categoryFilter && categoryFilter !== payload.category) {
+    categoryFilter = "";
+    $("categoryFilter").value = "";
+  }
   reportMonthsDirty = true;
   loadMonth();
 }

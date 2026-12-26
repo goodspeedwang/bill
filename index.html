@@ -28,7 +28,7 @@
         <span id="monthLabel"></span>
         <button id="nextMonth" aria-label="下一月">›</button>
       </div>
-      <div class="summary">本月合计：<button id="monthTotalBtn" class="summary-link" type="button" title="查看月度报表"><span id="monthTotal">0.00</span></button></div>
+      <div class="summary"><span id="summaryLabel">本月合计：</span><button id="monthTotalBtn" class="summary-link" type="button" title="查看月度报表"><span id="monthTotal" class="summary-value">0.00</span></button></div>
       <div class="user">
         <span id="userEmail" class="user-email"></span>
         <button id="logoutBtn" class="link">退出</button>
@@ -39,7 +39,7 @@
       <thead>
         <tr>
           <th>日期</th>
-          <th>分类</th>
+          <th><select id="categoryFilter" class="category-filter" aria-label="按分类筛选" title="按分类筛选"></select></th>
           <th class="num">金额</th>
           <th class="desc">说明</th>
           <th>操作</th>
@@ -68,7 +68,7 @@
         <button id="reportBack" class="link back-link" type="button">‹ 返回账单</button>
         <select id="reportMonthSelect" class="report-month-select" aria-label="报表月份"></select>
       </div>
-      <div class="summary">合计：<span id="reportTotal">0.00</span></div>
+      <div class="summary">合计：<span id="reportTotal" class="summary-value">0.00</span></div>
       <div class="user">
         <span id="reportUserEmail" class="user-email"></span>
         <button id="reportLogoutBtn" class="link">退出</button>

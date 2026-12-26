@@ -61,7 +61,7 @@ body {
 }
 .month-nav button:hover { border-color: var(--primary); color: var(--primary); }
 .summary { font-size: 15px; color: var(--muted); }
-.summary span { color: var(--text); font-weight: 700; font-size: 18px; margin-left: 4px; }
+.summary .summary-value { color: var(--text); font-weight: 700; font-size: 18px; margin-left: 4px; }
 .summary-link {
   background: none; border: none; padding: 0; margin-left: 4px;
   font: inherit; color: var(--text); cursor: pointer;
@@ -92,6 +92,15 @@ body {
   padding: 6px 8px; font-size: 14px; border: 1px solid var(--border); border-radius: 6px; width: 100%;
 }
 .txn-table td .num input { text-align: right; }
+.txn-table th .category-filter {
+  width: auto; max-width: 150px; padding: 4px 6px;
+  font: inherit; color: inherit; text-overflow: ellipsis;
+  background: transparent; border: 1px solid transparent;
+}
+.txn-table th .category-filter:hover,
+.txn-table th .category-filter:focus {
+  color: var(--primary); border-color: var(--primary); background: #fff; outline: none;
+}
 
 /* 操作列：图标按钮成组，间距由 gap 控制 */
 .txn-table .actions { display: inline-flex; align-items: center; gap: 2px; }
@@ -166,7 +175,7 @@ button.edit:hover, button.del:hover, button.save:hover, button.cancel:hover { ba
   .month-nav { justify-content: space-between; font-size: 16px; white-space: nowrap; }
   .month-nav button { width: 30px; height: 30px; font-size: 16px; }
   .summary { display: flex; align-items: baseline; justify-content: space-between; font-size: 14px; }
-  .summary span { font-size: 16px; }
+  .summary .summary-value { font-size: 16px; }
   .user { display: none; }
   .user-email { max-width: none; }
   .month-nav .report-month-select { flex: 1; min-width: 0; font-size: 16px; }
@@ -180,6 +189,7 @@ button.edit:hover, button.del:hover, button.save:hover, button.cancel:hover { ba
   .txn-table .actions { gap: 0; }
   button.edit, button.del, button.save, button.cancel { width: 26px; height: 26px; }
   .txn-table input, .txn-table select { font-size: 16px; padding: 4px 6px; }
+  .txn-table th .category-filter { max-width: 100px; font-size: 16px; padding: 2px 4px; }
 
   .add-form { padding: 14px; }
   .add-form .row { flex-direction: column; align-items: stretch; }
