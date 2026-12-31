@@ -40,9 +40,6 @@ let editingId = null;
 let appReady = false;
 let currentUser = null; // 当前登录用户（含 email）
 let reportYear, reportMonth;
-let reportRowsCache = null;
-let reportMonths = [];
-let reportMonthsDirty = true;
 let reportLoadToken = 0;
 
 // ---------- 工具 ----------
@@ -74,14 +71,23 @@ async function loadArchivedRows(key) {
   const data = await res.json();
   return Array.isArray(data) ? data : [];
 }
-function excludeArchivedMonths(query) {
-  return Object.keys(ARCHIVE_MONTHS).reduce((q, key) => {
-    const [y, m] = key.split("-").map(Number);
-    const last = new Date(y, m, 0).getDate();
-    return q
-      .not("transaction_date", "gte", `${key}-01`)
-      .not("transaction_date", "lte", `${key}-${pad(last)}`);
-  }, query);
+const MONTHS_CACHE_KEY = "billDataMonths";
+function knownDataMonths() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MONTHS_CACHE_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((k) => /^\d{4}-\d{2}$/.test(k)) : [];
+  } catch { return []; }
+}
+function setKnownDataMonth(key, hasData) {
+  const set = new Set(knownDataMonths());
+  if (hasData) set.add(key); else set.delete(key);
+  try { localStorage.setItem(MONTHS_CACHE_KEY, JSON.stringify(Array.from(set).sort())); }
+  catch { /* 忽略 localStorage 不可用 */ }
+}
+function reportMonthKeys() {
+  const set = new Set([...Object.keys(ARCHIVE_MONTHS), ...knownDataMonths()]);
+  if (reportYear && reportMonth) set.add(monthKey(reportYear, reportMonth));
+  return Array.from(set).sort().reverse();
 }
 function isReportHash() { return location.hash.startsWith("#report"); }
 function reportHashMonth() {
@@ -277,28 +283,6 @@ async function showReport() {
   await loadReport();
 }
 
-async function ensureReportData() {
-  if (!reportMonthsDirty && reportRowsCache) return;
-  const { data, error } = await excludeArchivedMonths(
-    sb.from("transactions").select("transaction_date, amount, category")
-  );
-  if (error) throw error;
-  const archived = await Promise.all(Object.keys(ARCHIVE_MONTHS).map(loadArchivedRows));
-  reportRowsCache = [...(data || []), ...archived.flat()];
-  const totals = new Map();
-  reportRowsCache.forEach((r) => {
-    const amount = Number(r.amount) || 0;
-    if (!amount || !r.transaction_date) return;
-    const key = String(r.transaction_date).slice(0, 7);
-    totals.set(key, (totals.get(key) || 0) + amount);
-  });
-  reportMonths = Array.from(totals, ([key, total]) => {
-    const [y, m] = key.split("-").map(Number);
-    return { year: y, month: m, total };
-  }).sort((a, b) => b.year - a.year || b.month - a.month);
-  reportMonthsDirty = false;
-}
-
 function renderMonthOptions() {
   const sel = $("reportMonthSelect");
   sel.innerHTML = "";
@@ -307,18 +291,19 @@ function renderMonthOptions() {
   placeholder.textContent = "选择有记录的月份";
   placeholder.disabled = true;
   sel.appendChild(placeholder);
-  reportMonths.forEach((item) => {
+  reportMonthKeys().forEach((key) => {
+    const [y, m] = key.split("-").map(Number);
     const o = document.createElement("option");
-    o.value = monthKey(item.year, item.month);
-    o.textContent = `${monthText(item.year, item.month)}（${item.total.toFixed(2)}）`;
+    o.value = key;
+    o.textContent = monthText(y, m);
     sel.appendChild(o);
   });
-  const key = monthKey(reportYear, reportMonth);
-  sel.value = reportMonths.some((item) => monthKey(item.year, item.month) === key) ? key : "";
+  sel.value = monthKey(reportYear, reportMonth);
 }
 
 async function loadReport() {
   const token = ++reportLoadToken;
+  const key = monthKey(reportYear, reportMonth);
   $("reportTotal").textContent = "0.00";
   $("reportBody").innerHTML = "";
   $("reportFooterCount").textContent = "0";
@@ -326,13 +311,25 @@ async function loadReport() {
   $("reportEmpty").classList.add("hidden");
   renderMonthOptions();
   try {
-    await ensureReportData();
+    let rows;
+    if (isArchivedMonth(key)) {
+      rows = await loadArchivedRows(key);
+    } else {
+      const start = `${key}-01`;
+      const last = new Date(reportYear, reportMonth, 0).getDate();
+      const end = `${key}-${pad(last)}`;
+      const { data, error } = await sb
+        .from("transactions")
+        .select("transaction_date, amount, category")
+        .gte("transaction_date", start)
+        .lte("transaction_date", end);
+      if (error) throw error;
+      rows = data || [];
+    }
     if (token !== reportLoadToken) return;
+    rows = rows.filter((r) => r.transaction_date && String(r.transaction_date).slice(0, 7) === key);
+    setKnownDataMonth(key, rows.some((r) => Number(r.amount) || 0));
     renderMonthOptions();
-    const key = monthKey(reportYear, reportMonth);
-    const rows = (reportRowsCache || []).filter(
-      (r) => r.transaction_date && String(r.transaction_date).slice(0, 7) === key
-    );
     renderReportRows(rows);
   } catch (err) {
     if (token !== reportLoadToken) return;
@@ -395,6 +392,7 @@ async function loadMonth() {
       monthRows = rows
         .filter((r) => r.transaction_date && String(r.transaction_date).slice(0, 7) === key)
         .sort(compareRows);
+      setKnownDataMonth(key, monthRows.some((r) => Number(r.amount) || 0));
       renderRows(visibleRows());
     } catch (err) {
       if (token !== monthLoadToken) return;
@@ -420,6 +418,7 @@ async function loadMonth() {
   if (token !== monthLoadToken) return;
   if (error) { alert("加载失败：" + error.message); return; }
   monthRows = data || [];
+  setKnownDataMonth(key, monthRows.some((r) => Number(r.amount) || 0));
   renderRows(visibleRows());
 }
 
@@ -506,7 +505,6 @@ async function onAdd(e) {
     categoryFilter = "";
     $("categoryFilter").value = "";
   }
-  reportMonthsDirty = true;
   loadMonth();
 }
 
@@ -526,7 +524,6 @@ async function onSave(r, tr) {
   const { error } = await sb.from("transactions").update(payload).eq("id", r.id);
   if (error) { alert("保存失败：" + error.message); return; }
   editingId = null;
-  reportMonthsDirty = true;
   loadMonth();
 }
 
@@ -538,6 +535,5 @@ async function onDelete(r) {
   if (!(await showConfirm("确定删除这笔记录？"))) return;
   const { error } = await sb.from("transactions").delete().eq("id", r.id);
   if (error) { alert("删除失败：" + error.message); return; }
-  reportMonthsDirty = true;
   loadMonth();
 }
