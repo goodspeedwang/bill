@@ -75,12 +75,13 @@ async function loadArchivedRows(key) {
   return Array.isArray(data) ? data : [];
 }
 function excludeArchivedMonths(query) {
-  const clauses = Object.keys(ARCHIVE_MONTHS).map((key) => {
+  return Object.keys(ARCHIVE_MONTHS).reduce((q, key) => {
     const [y, m] = key.split("-").map(Number);
     const last = new Date(y, m, 0).getDate();
-    return `(transaction_date.lt.${key}-01,transaction_date.gt.${key}-${pad(last)})`;
-  });
-  return clauses.length ? query.or(clauses.join(",")) : query;
+    return q
+      .not("transaction_date", "gte", `${key}-01`)
+      .not("transaction_date", "lte", `${key}-${pad(last)}`);
+  }, query);
 }
 function isReportHash() { return location.hash.startsWith("#report"); }
 function reportHashMonth() {
