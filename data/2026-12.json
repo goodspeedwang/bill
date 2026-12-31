@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "2daebc13-5322-4d21-93c1-cdb50ba5682d",
+    "amount": 219.9,
+    "category": "超市/买菜/水果",
+    "description": "小象超市",
+    "transaction_date": "2026-12-31",
+    "created_at": "2026-12-31T08:37:48.843005+00:00"
+  },
+  {
+    "id": "06764a42-fe9b-485e-9a22-5426ac30c8d8",
+    "amount": 102.5,
+    "category": "超市/买菜/水果",
+    "description": "小象超市",
+    "transaction_date": "2026-12-31",
+    "created_at": "2026-12-30T23:25:44.993274+00:00"
+  },
+  {
+    "id": "4d63109e-ad2f-4bc2-b860-c253576dffe9",
+    "amount": 12.5,
+    "category": "超市/买菜/水果",
+    "description": "拼多多",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T13:06:02.422314+00:00"
+  },
+  {
+    "id": "10b40cdb-5b7c-42ea-b903-41b49f998fc8",
+    "amount": 14.2,
+    "category": "日用品",
+    "description": "拼多多",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T13:05:49.648302+00:00"
+  },
+  {
+    "id": "98bb2971-5199-4652-9457-6fa90cae9b4b",
+    "amount": 17.01,
+    "category": "日用品",
+    "description": "拼多多",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T13:05:36.624065+00:00"
+  },
+  {
+    "id": "2b6e15e6-3861-4719-97a9-f4b5d44ef8df",
+    "amount": 1.02,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T10:39:12.023827+00:00"
+  },
+  {
+    "id": "86e46e94-1ab3-42a1-91b5-1cfc4c4f7862",
+    "amount": 22.0,
+    "category": "超市/买菜/水果",
+    "description": "幸福荣耀",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T10:28:04.630134+00:00"
+  },
+  {
+    "id": "ddb29f13-f040-4351-acc2-e5d481b8048b",
+    "amount": 41.49,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T10:27:00.516206+00:00"
+  },
+  {
+    "id": "81dd19ca-aed0-479c-a97f-22c01ab42ccf",
+    "amount": 72.72,
+    "category": "超市/买菜/水果",
+    "description": "京东京造脱脂初乳高钙牛奶粉1kg 高蛋白0蔗糖成人奶粉免疫球蛋白年货",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T04:27:20.703077+00:00"
+  },
+  {
+    "id": "9e3ce85b-7082-4b43-85ce-29fb447a28b8",
+    "amount": 38.3,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T05:55:20.967525+00:00"
+  },
+  {
+    "id": "8d961dde-aea1-4feb-81d1-5c0f379dc2c9",
+    "amount": 22.9,
+    "category": "日用品",
+    "description": "folca生理盐水鼻炎清洗鼻腔喷雾器洗鼻盐水成人装100ml等渗款*3瓶",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T04:27:44.533929+00:00"
+  },
+  {
+    "id": "1532f19c-c67a-4784-b6a0-a50f064dfc0a",
+    "amount": 59.79,
+    "category": "日用品",
+    "description": "维达（Vinda）抽纸 细韧3层110抽*60包 细腻柔韧 餐巾纸卫生纸 整箱",
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T05:54:58.436958+00:00"
+  },
+  {
+    "id": "d192c128-b9c9-4e76-a012-5d25891cac8a",
+    "amount": 1.12,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-30",
+    "created_at": "2026-12-30T22:03:35.3655+00:00"
+  },
+  {
+    "id": "af6f0184-3cec-4a62-9f10-8253a2013902",
+    "amount": 6.01,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-29",
+    "created_at": "2026-12-30T05:56:04.82881+00:00"
+  },
+  {
+    "id": "53bd55b6-3c9f-4820-ad3b-78d8bdc89c44",
+    "amount": 49.1,
+    "category": "超市/买菜/水果",
+    "description": "幸福荣耀",
+    "transaction_date": "2026-12-29",
+    "created_at": "2026-12-29T09:31:49.937996+00:00"
+  },
+  {
+    "id": "39bd9698-a50f-4faa-a12c-ab5112904d2d",
+    "amount": 50.0,
+    "category": "门诊",
+    "description": "中日友好挂号",
+    "transaction_date": "2026-12-29",
+    "created_at": "2026-12-29T01:13:06.903745+00:00"
+  },
+  {
+    "id": "a3f731c8-0678-4bcf-b0e6-0554d14bd844",
+    "amount": 507.88,
+    "category": "药品",
+    "description": "伏立康唑片",
+    "transaction_date": "2026-12-28",
+    "created_at": "2026-12-27T22:47:16.532995+00:00"
+  },
+  {
+    "id": "ac062ca0-f3b8-438d-aa52-a25fbe9a445d",
+    "amount": 1.02,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-28",
+    "created_at": "2026-12-28T21:15:43.240471+00:00"
+  },
+  {
+    "id": "39089884-1754-4275-9541-3967e66f9a80",
+    "amount": 13.18,
+    "category": "超市/买菜/水果",
+    "description": "乐享超市",
+    "transaction_date": "2026-12-28",
+    "created_at": "2026-12-28T11:13:27.758727+00:00"
+  },
+  {
+    "id": "4cd6cfb5-351d-47ab-bc27-175c1cd99bb5",
+    "amount": 70.6,
+    "category": "日用品",
+    "description": "三诺（Sinocare）爱看I6定制款动态血糖仪家用免扎针医用精准持续监测 1盒装",
+    "transaction_date": "2026-12-28",
+    "created_at": "2026-12-28T01:13:58.353345+00:00"
+  },
+  {
+    "id": "ca859ce5-1909-4099-a713-f9e632fb0832",
+    "amount": 62.59,
+    "category": "超市/买菜/水果",
+    "description": "惠家超市",
+    "transaction_date": "2026-12-28",
+    "created_at": "2026-12-28T11:13:00.914268+00:00"
+  },
+  {
+    "id": "d8aa96c3-42e9-4570-b6ed-bdabf20d5fa8",
+    "amount": 6.01,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-27",
+    "created_at": "2026-12-27T08:10:18.375694+00:00"
+  },
+  {
+    "id": "2001fc5a-e31d-4dbd-ad69-08149e894937",
+    "amount": 0.67,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-27",
+    "created_at": "2026-12-27T05:48:23.587485+00:00"
+  },
+  {
+    "id": "4893d8dd-c41e-4326-a5e1-635df5ffa756",
+    "amount": 36.7,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-27",
+    "created_at": "2026-12-27T09:21:29.791416+00:00"
+  },
+  {
+    "id": "aa9d1698-c1c6-4e2c-9f5f-494d4a8a8109",
+    "amount": 0.52,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-27",
+    "created_at": "2026-12-27T07:19:36.069757+00:00"
+  },
+  {
+    "id": "d7b56e41-3c1c-4069-8241-6887d7b633fc",
+    "amount": 57.3,
+    "category": "药品",
+    "description": "整肠生（地衣芽孢杆菌）",
+    "transaction_date": "2026-12-26",
+    "created_at": "2026-12-26T02:05:46.240804+00:00"
+  },
+  {
+    "id": "907465fa-5570-4e8a-b905-c20efa8986aa",
+    "amount": 18.74,
+    "category": "超市/买菜/水果",
+    "description": "富硒鲜鸡蛋 约50g/枚 30枚 净重1.5kg",
+    "transaction_date": "2026-12-26",
+    "created_at": "2026-12-26T09:20:53.765221+00:00"
+  },
+  {
+    "id": "31dba5ef-687d-406c-9a4a-87240ff310d6",
+    "amount": 13.86,
+    "category": "超市/买菜/水果",
+    "description": "安佳动物黄油独立小包装10g家用曲奇饼干糕点面包煎牛排材料烘焙组合 【独立包装】原味黄油10g*10块",
+    "transaction_date": "2026-12-26",
+    "created_at": "2026-12-26T08:43:31.799025+00:00"
+  },
+  {
+    "id": "21542e01-56f0-45e2-9d5b-c099ea9ef31e",
+    "amount": 13.9,
+    "category": "超市/买菜/水果",
+    "description": "盒马",
+    "transaction_date": "2026-12-25",
+    "created_at": "2026-12-25T08:16:58.719225+00:00"
+  },
+  {
+    "id": "e0d81275-db8f-43dd-ad11-da2464267d52",
+    "amount": 87.68,
+    "category": "药品",
+    "description": "熊去氧胆酸胶囊",
+    "transaction_date": "2026-12-25",
+    "created_at": "2026-12-25T03:53:00.61102+00:00"
+  },
+  {
+    "id": "d0a87885-6744-4f8a-adac-5ad3227d4b4c",
+    "amount": 0.92,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-25",
+    "created_at": "2026-12-25T05:49:29.295883+00:00"
+  },
+  {
+    "id": "34e9f3b7-88a6-4ffe-9b94-80e486fc91fe",
+    "amount": 1.12,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-24",
+    "created_at": "2026-12-23T22:03:16.173561+00:00"
+  },
+  {
+    "id": "26e3ca53-2371-4589-b56a-b0bbae482eb5",
+    "amount": 139.9,
+    "category": "超市/买菜/水果",
+    "description": "鲜京采惠选 巴西原切牛肋肉净重4斤 牛胸腹部位肋条肉 烤肉炖煮",
+    "transaction_date": "2026-12-24",
+    "created_at": "2026-12-24T12:26:05.164258+00:00"
+  },
+  {
+    "id": "5cede014-3021-4dad-afc0-ffc0c98162de",
+    "amount": 41.12,
+    "category": "超市/买菜/水果",
+    "description": "德凤",
+    "transaction_date": "2026-12-24",
+    "created_at": "2026-12-24T08:59:18.623486+00:00"
+  },
+  {
+    "id": "7e072267-168a-46ec-87b3-d85e42175c06",
+    "amount": 39.28,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-24",
+    "created_at": "2026-12-24T08:58:47.94232+00:00"
+  },
+  {
+    "id": "729afbb1-8ef7-4d23-911d-1d6b096f45a8",
+    "amount": 42.0,
+    "category": "药品",
+    "description": "奥敏清牙齿脱敏剂",
+    "transaction_date": "2026-12-23",
+    "created_at": "2026-12-23T01:17:50.403086+00:00"
+  },
+  {
+    "id": "0b1c0f33-6dd3-4dce-9995-d5838bc30160",
+    "amount": 36.35,
+    "category": "日用品",
+    "description": "舒适达",
+    "transaction_date": "2026-12-23",
+    "created_at": "2026-12-23T01:04:44.431683+00:00"
+  },
+  {
+    "id": "89f5b719-6242-4f42-9c78-29bd52566ba4",
+    "amount": 35.74,
+    "category": "超市/买菜/水果",
+    "description": "惠家超市",
+    "transaction_date": "2026-12-23",
+    "created_at": "2026-12-23T09:40:26.896171+00:00"
+  },
+  {
+    "id": "7523a772-b078-4871-b458-d2a44d71afff",
+    "amount": 0.72,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-23",
+    "created_at": "2026-12-23T04:58:57.069941+00:00"
+  },
+  {
+    "id": "8c3e74be-964a-497d-9752-79a702a844b7",
+    "amount": 13.9,
+    "category": "餐饮",
+    "description": "华莱士",
+    "transaction_date": "2026-12-23",
+    "created_at": "2026-12-23T09:41:28.998805+00:00"
+  },
+  {
+    "id": "fe147e9d-9a22-492c-bbf4-a9fac8fa6c33",
+    "amount": 5.27,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-22",
+    "created_at": "2026-12-22T00:13:59.310564+00:00"
+  },
+  {
+    "id": "2b643554-c6de-47e9-9d9e-4185933d62cd",
+    "amount": 57.0,
+    "category": "停车/洗车",
+    "description": "ETC",
+    "transaction_date": "2026-12-22",
+    "created_at": "2026-12-23T12:04:50.627793+00:00"
+  },
+  {
+    "id": "4699e0c5-4137-457f-8686-b43fa98f4dc8",
+    "amount": 34.07,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-22",
+    "created_at": "2026-12-22T09:47:59.454+00:00"
+  },
+  {
+    "id": "d41c3e04-ef75-48e8-b832-f8cf39fc7f65",
+    "amount": 0.92,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-21",
+    "created_at": "2026-12-21T08:48:44.201451+00:00"
+  },
+  {
+    "id": "38624762-65d8-4481-91de-650c62d13bff",
+    "amount": 170.12,
+    "category": "门诊",
+    "description": "Mum 中日友好检查",
+    "transaction_date": "2026-12-21",
+    "created_at": "2026-12-21T02:29:21.063628+00:00"
+  },
+  {
+    "id": "5b59d4e3-5cac-4dc8-812e-77d6e633e983",
+    "amount": 45.35,
+    "category": "图书",
+    "description": "汉语方言学基础教程",
+    "transaction_date": "2026-12-21",
+    "created_at": "2026-12-21T12:24:50.217053+00:00"
+  },
+  {
+    "id": "92f67fb8-51da-45e4-ba75-3fcb0af549ff",
+    "amount": 82.47,
+    "category": "门诊",
+    "description": "Tomato 中日友好检查",
+    "transaction_date": "2026-12-21",
+    "created_at": "2026-12-21T02:30:54.984893+00:00"
+  },
+  {
+    "id": "1869f3f8-a5c5-40a6-98d1-2ef992ae4702",
+    "amount": 245.26,
+    "category": "门诊",
+    "description": "Me 内科",
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T07:25:38.725136+00:00"
+  },
+  {
+    "id": "d1cb863b-2f12-4c8c-82a5-37bfbad87e56",
+    "amount": 35.18,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T01:05:13.670574+00:00"
+  },
+  {
+    "id": "8f6f6d3a-8235-42ef-aa24-c064ad8b0650",
+    "amount": 20.46,
+    "category": "超市/买菜/水果",
+    "description": "惠家超市",
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T08:48:45.076891+00:00"
+  },
+  {
+    "id": "c58ea7eb-03b6-4622-b1ef-b7c1be788cf6",
+    "amount": 9.06,
+    "category": "超市/买菜/水果",
+    "description": "乐享生鲜",
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T08:48:19.733773+00:00"
+  },
+  {
+    "id": "f1e3cce5-f245-494e-a7dc-1daf61f6fcff",
+    "amount": 8.55,
+    "category": "药品",
+    "description": "欧意 对乙酰氨基酚片 0.5g*12片 扑热息痛 感冒发热 头痛 关节痛肌肉痛神经痛 感冒退烧 新冠指南用药",
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T08:47:53.544198+00:00"
+  },
+  {
+    "id": "216aeb62-0835-4863-8bd3-607f0583eb7b",
+    "amount": 11.6,
+    "category": "药品",
+    "description": "[维福佳] 对乙酰氨基酚片 0.5g*100片/瓶",
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T08:47:28.552741+00:00"
+  },
+  {
+    "id": "e93674aa-8704-4e66-b995-11b7c8cfbb65",
+    "amount": 250.48,
+    "category": "门诊",
+    "description": "tomato 内科",
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T07:25:16.791829+00:00"
+  },
+  {
+    "id": "20f7b6ac-6a14-4877-b9f1-547811a7c4a5",
+    "amount": 0.72,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-20",
+    "created_at": "2026-12-20T01:30:45.378758+00:00"
+  },
+  {
+    "id": "b2cdec1f-d8bb-47c4-a546-0bab3e40d0cb",
+    "amount": 14.85,
+    "category": "超市/买菜/水果",
+    "description": "拼多多",
+    "transaction_date": "2026-12-19",
+    "created_at": "2026-12-19T10:01:50.108587+00:00"
+  },
+  {
+    "id": "748fa97b-6ce1-4216-9714-a4c8dd70e8a7",
+    "amount": 1.07,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-19",
+    "created_at": "2026-12-19T09:29:39.605956+00:00"
+  },
+  {
+    "id": "9d872875-b2e2-4735-a9dc-567a2bb41d17",
+    "amount": 1.12,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-19",
+    "created_at": "2026-12-19T12:04:11.811914+00:00"
+  },
+  {
+    "id": "bc004ed5-1e8a-4cbe-9897-639828b444f3",
+    "amount": 18.8,
+    "category": "餐饮",
+    "description": "南城香奶皮子",
+    "transaction_date": "2026-12-19",
+    "created_at": "2026-12-19T09:30:31.461399+00:00"
+  },
+  {
+    "id": "c3a4fda9-b578-49f7-808e-0ed9d616e0ff",
+    "amount": 14.44,
+    "category": "餐饮",
+    "description": "中饭",
+    "transaction_date": "2026-12-19",
+    "created_at": "2026-12-19T10:52:16.499782+00:00"
+  },
+  {
+    "id": "71b1ff1a-2818-4370-b63c-79012dbfc71b",
+    "amount": 13.65,
+    "category": "超市/买菜/水果",
+    "description": "拼多多",
+    "transaction_date": "2026-12-19",
+    "created_at": "2026-12-19T10:05:05.895919+00:00"
+  },
+  {
+    "id": "3be4746c-1e8c-44b5-95ff-61c5976120a0",
+    "amount": 10.51,
+    "category": "超市/买菜/水果",
+    "description": "惠家优鲜超市",
+    "transaction_date": "2026-12-19",
+    "created_at": "2026-12-19T09:31:07.942632+00:00"
+  },
+  {
+    "id": "46edf82a-1965-4a3c-950b-de74da137a07",
+    "amount": 17.5,
+    "category": "餐饮",
+    "description": "老乡鸡",
+    "transaction_date": "2026-12-18",
+    "created_at": "2026-12-18T09:28:00.579529+00:00"
+  },
+  {
+    "id": "b86fd841-aea9-4992-abff-cba2d3004d72",
+    "amount": 39.36,
+    "category": "超市/买菜/水果",
+    "description": "京东鸡胸肉",
+    "transaction_date": "2026-12-18",
+    "created_at": "2026-12-18T00:32:28.25105+00:00"
+  },
+  {
+    "id": "c818aae8-8acc-4041-a201-f95e9c12926b",
+    "amount": 9.23,
+    "category": "超市/买菜/水果",
+    "description": "乐享生鲜",
+    "transaction_date": "2026-12-17",
+    "created_at": "2026-12-17T08:37:08.58348+00:00"
+  },
+  {
+    "id": "97f76235-17be-43fd-b3cc-da05607adafb",
+    "amount": 5.89,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-17",
+    "created_at": "2026-12-17T00:26:12.998171+00:00"
+  },
+  {
+    "id": "ff89d3a0-6752-4a4f-8c4b-d0fc181a191d",
+    "amount": 0.92,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-17",
+    "created_at": "2026-12-17T08:36:41.071005+00:00"
+  },
+  {
+    "id": "dbfecfcb-6754-495a-82fd-78ad3ac9686f",
+    "amount": 0.0,
+    "category": "超市/买菜/水果",
+    "description": "京东肥牛卷",
+    "transaction_date": "2026-12-17",
+    "created_at": "2026-12-17T12:18:32.806025+00:00"
+  },
+  {
+    "id": "003b72c1-a280-4003-8aaf-4953aefb6e81",
+    "amount": 1.0,
+    "category": "餐饮",
+    "description": "瑞幸咖啡",
+    "transaction_date": "2026-12-16",
+    "created_at": "2026-12-16T08:39:14.818185+00:00"
+  },
+  {
+    "id": "0cf80b98-93e3-4d90-a9bb-661ca24f79c3",
+    "amount": 64.0,
+    "category": "餐饮",
+    "description": "长湘居",
+    "transaction_date": "2026-12-16",
+    "created_at": "2026-12-16T08:05:08.168122+00:00"
+  },
+  {
+    "id": "98748bd3-2aab-419b-bb55-7ae70f8d7a90",
+    "amount": 5.89,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-16",
+    "created_at": "2026-12-16T03:05:19.360272+00:00"
+  },
+  {
+    "id": "7248596d-d6e0-4ac8-88ae-9ce2b5a44745",
+    "amount": 1012.84,
+    "category": "门诊",
+    "description": "中日友好化疗",
+    "transaction_date": "2026-12-16",
+    "created_at": "2026-12-16T08:06:02.002066+00:00"
+  },
+  {
+    "id": "03b1958d-fed3-4547-863b-9c3413dcb12d",
+    "amount": 60.0,
+    "category": "门诊",
+    "description": "中日友好挂号",
+    "transaction_date": "2026-12-16",
+    "created_at": "2026-12-16T03:04:29.526388+00:00"
+  },
+  {
+    "id": "3693eb6f-def4-411d-a67d-e045c4e3ac7f",
+    "amount": 41.48,
+    "category": "超市/买菜/水果",
+    "description": "物美牛奶",
+    "transaction_date": "2026-12-16",
+    "created_at": "2026-12-16T08:06:35.317662+00:00"
+  },
+  {
+    "id": "333a4835-9940-4131-9ac8-d382d05123e6",
+    "amount": 96.0,
+    "category": "药品",
+    "description": "阿斯美",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T08:50:03.618168+00:00"
+  },
+  {
+    "id": "c3351b13-36f3-41a8-82d8-aab03940ed76",
+    "amount": 5.77,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T00:48:08.091646+00:00"
+  },
+  {
+    "id": "73d3f567-1bad-4a98-b5a1-36fe7c964758",
+    "amount": 38.29,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T07:58:56.88434+00:00"
+  },
+  {
+    "id": "62b578d5-24af-494c-b34b-c0bf9c0ce494",
+    "amount": 38.0,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T08:03:11.227064+00:00"
+  },
+  {
+    "id": "a799a5ed-9851-48ea-bc73-443b0290e984",
+    "amount": 16.73,
+    "category": "超市/买菜/水果",
+    "description": "京东鸡蛋",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T08:03:45.459705+00:00"
+  },
+  {
+    "id": "7bce9a3d-6d22-416c-9515-6b6ea9103e00",
+    "amount": 266.33,
+    "category": "停车/洗车",
+    "description": "加油",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T08:04:24.462741+00:00"
+  },
+  {
+    "id": "de02bbd1-a86c-400f-8e9a-19f27a192f10",
+    "amount": 6.77,
+    "category": "超市/买菜/水果",
+    "description": "盒马",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T09:01:47.101339+00:00"
+  },
+  {
+    "id": "13739a7d-6180-49b6-b971-0ac7124833d8",
+    "amount": 49.2,
+    "category": "门诊",
+    "description": "中日友好挂号",
+    "transaction_date": "2026-12-15",
+    "created_at": "2026-12-15T03:27:48.946933+00:00"
+  },
+  {
+    "id": "3b96be2a-56ba-42b8-a3ad-7d52fadb929f",
+    "amount": 16.97,
+    "category": "药品",
+    "description": "洗鼻器",
+    "transaction_date": "2026-12-14",
+    "created_at": "2026-12-14T04:45:29.460943+00:00"
+  },
+  {
+    "id": "84101fbd-c274-49c2-bb53-b3d4fc6ff1e2",
+    "amount": 60.0,
+    "category": "门诊",
+    "description": "中日友好挂号",
+    "transaction_date": "2026-12-14",
+    "created_at": "2026-12-14T09:55:12.964913+00:00"
+  },
+  {
+    "id": "da7ecadc-bcaf-4bfb-9d1b-461b42a9a5ac",
+    "amount": 39.08,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-14",
+    "created_at": "2026-12-14T02:44:36.121777+00:00"
+  },
+  {
+    "id": "d4903e99-f80c-439e-8966-32226cafd3cc",
+    "amount": 8.8,
+    "category": "药品",
+    "description": "美团加急",
+    "transaction_date": "2026-12-14",
+    "created_at": "2026-12-14T09:54:42.154273+00:00"
+  },
+  {
+    "id": "c5847986-b268-450b-8d9c-705cdd5aae3b",
+    "amount": 20.0,
+    "category": "图书",
+    "description": "中国国家地理",
+    "transaction_date": "2026-12-14",
+    "created_at": "2026-12-21T12:24:16.239953+00:00"
+  },
+  {
+    "id": "962488dd-9c1a-4fc6-b6a8-29ce64a87990",
+    "amount": 11.54,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-14",
+    "created_at": "2026-12-15T00:48:04.102695+00:00"
+  },
+  {
+    "id": "1ac36814-28ec-4ef1-964b-2c40de4a90d3",
+    "amount": 59.0,
+    "category": "门诊",
+    "description": "中日友好开药",
+    "transaction_date": "2026-12-14",
+    "created_at": "2026-12-14T09:55:24.710215+00:00"
+  },
+  {
+    "id": "8069e51a-ee04-4066-ad21-70124be294cd",
+    "amount": 160.45,
+    "category": "药品",
+    "description": "安素",
+    "transaction_date": "2026-12-13",
+    "created_at": "2026-12-13T02:56:05.499243+00:00"
+  },
+  {
+    "id": "7637f643-e7ea-4e54-b180-f8f4fc5ef76b",
+    "amount": 59.0,
+    "category": "药品",
+    "description": "熊去氧胆酸胶囊",
+    "transaction_date": "2026-12-13",
+    "created_at": "2026-12-13T10:01:17.255934+00:00"
+  },
+  {
+    "id": "ccc3f164-b962-4021-a134-b5e28ec076dc",
+    "amount": 1.12,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-13",
+    "created_at": "2026-12-13T19:48:23.471786+00:00"
+  },
+  {
+    "id": "b8b19bbf-7217-43b0-9ac2-d47fcdd0db6c",
+    "amount": 0.1,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-13",
+    "created_at": "2026-12-13T08:38:15.033747+00:00"
+  },
+  {
+    "id": "d66f0f92-950b-418a-a3ae-c9723bebfff8",
+    "amount": 33.37,
+    "category": "超市/买菜/水果",
+    "description": "一公里超市",
+    "transaction_date": "2026-12-13",
+    "created_at": "2026-12-13T08:39:14.352571+00:00"
+  },
+  {
+    "id": "649fb9b5-838a-4753-a81c-0490850744bd",
+    "amount": 0.62,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-12",
+    "created_at": "2026-12-12T06:49:33.228965+00:00"
+  },
+  {
+    "id": "1a46b43b-62c2-4479-b7b0-39581b0f463d",
+    "amount": 31.1,
+    "category": "药品",
+    "description": "水飞蓟宾葡甲胺片",
+    "transaction_date": "2026-12-12",
+    "created_at": "2026-12-11T19:22:47.069312+00:00"
+  },
+  {
+    "id": "f00756c7-ecab-4cde-8818-ce153cd8f1b0",
+    "amount": 1.12,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-12",
+    "created_at": "2026-12-11T19:13:35.618297+00:00"
+  },
+  {
+    "id": "a5c01b9c-6089-4b92-8e63-ab180b35690a",
+    "amount": 40.5,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-12",
+    "created_at": "2026-12-12T09:17:56.1404+00:00"
+  },
+  {
+    "id": "0c48ee9c-402a-4386-9bbc-579185469235",
+    "amount": 18.21,
+    "category": "超市/买菜/水果",
+    "description": "京东鸡蛋",
+    "transaction_date": "2026-12-12",
+    "created_at": "2026-12-12T09:10:17.539446+00:00"
+  },
+  {
+    "id": "3f21eb32-ffef-416e-b1ca-cd0113279b16",
+    "amount": 87.9,
+    "category": "超市/买菜/水果",
+    "description": "小象超市",
+    "transaction_date": "2026-12-12",
+    "created_at": "2026-12-12T02:46:47.694823+00:00"
+  },
+  {
+    "id": "f413b469-2575-49ca-bde6-91b2da68f4c6",
+    "amount": 187.6,
+    "category": "药品",
+    "description": "伏立康唑片",
+    "transaction_date": "2026-12-11",
+    "created_at": "2026-12-10T21:53:36.026104+00:00"
+  },
+  {
+    "id": "90cc27de-f67c-420f-aa1c-b4d8505dc0a5",
+    "amount": 25.7,
+    "category": "餐饮",
+    "description": "华莱士全鸡",
+    "transaction_date": "2026-12-11",
+    "created_at": "2026-12-11T08:00:06.235723+00:00"
+  },
+  {
+    "id": "085a8a84-6412-434d-8760-712a596eacdb",
+    "amount": 60.9,
+    "category": "药品",
+    "description": "整肠生",
+    "transaction_date": "2026-12-11",
+    "created_at": "2026-12-10T21:48:04.575363+00:00"
+  },
+  {
+    "id": "f7aa9875-9639-4626-b2bf-54d76edd20ef",
+    "amount": 21.53,
+    "category": "超市/买菜/水果",
+    "description": "拼多多牙线",
+    "transaction_date": "2026-12-11",
+    "created_at": "2026-12-11T09:06:51.423577+00:00"
+  },
+  {
+    "id": "8deea4ea-2400-4794-bb74-16973cccc634",
+    "amount": 1.0,
+    "category": "餐饮",
+    "description": "瑞幸咖啡",
+    "transaction_date": "2026-12-11",
+    "created_at": "2026-12-11T07:57:55.493515+00:00"
+  },
+  {
+    "id": "757354c8-c185-409d-9960-cac46d49ecee",
+    "amount": 65.67,
+    "category": "超市/买菜/水果",
+    "description": "一公里超市",
+    "transaction_date": "2026-12-10",
+    "created_at": "2026-12-10T01:51:09.552569+00:00"
+  },
+  {
+    "id": "d97f10a2-c740-4425-b6b3-3a1f9f4abbd5",
+    "amount": 50.59,
+    "category": "门诊",
+    "description": "中日友好开检查",
+    "transaction_date": "2026-12-10",
+    "created_at": "2026-12-10T01:50:00.900071+00:00"
+  },
+  {
+    "id": "c4f2ebe3-f4dd-472d-8727-e1d3ad99cf8d",
+    "amount": 5.0,
+    "category": "餐饮",
+    "description": "华莱士汉堡",
+    "transaction_date": "2026-12-10",
+    "created_at": "2026-12-10T01:50:34.70568+00:00"
+  },
+  {
+    "id": "56ccb45c-85f9-4022-bfd8-4ccc2798bec5",
+    "amount": 60.0,
+    "category": "门诊",
+    "description": "中日友好挂号",
+    "transaction_date": "2026-12-10",
+    "created_at": "2026-12-10T01:49:36.97489+00:00"
+  },
+  {
+    "id": "cf7dece9-fb60-4c80-9c34-7bff96f91b52",
+    "amount": 1.02,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-09",
+    "created_at": "2026-12-09T20:29:18.878698+00:00"
+  },
+  {
+    "id": "df7cd65c-19eb-45d5-a77d-aa978679f503",
+    "amount": 0.51,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-09",
+    "created_at": "2026-12-09T08:58:50.431535+00:00"
+  },
+  {
+    "id": "c30adb90-a5aa-4625-bcd1-7de6a3db9365",
+    "amount": 5.82,
+    "category": "超市/买菜/水果",
+    "description": "沃尔玛",
+    "transaction_date": "2026-12-09",
+    "created_at": "2026-12-09T08:59:15.218058+00:00"
+  },
+  {
+    "id": "f1d96894-fe75-4a28-8bf6-f9c5cfd8222b",
+    "amount": 44.1,
+    "category": "超市/买菜/水果",
+    "description": "小象生鲜",
+    "transaction_date": "2026-12-09",
+    "created_at": "2026-12-09T08:59:52.478732+00:00"
+  },
+  {
+    "id": "942beffc-6392-40d6-a475-c0cfb9aabe44",
+    "amount": 39.82,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-09",
+    "created_at": "2026-12-09T09:52:53.829939+00:00"
+  },
+  {
+    "id": "4cc9f90f-5865-46b3-9f3f-151a1ca3d27f",
+    "amount": 11.7,
+    "category": "超市/买菜/水果",
+    "description": "盒马",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T00:29:23.787157+00:00"
+  },
+  {
+    "id": "be7c573f-b6ec-4a73-b1c4-244e871b4201",
+    "amount": 42.18,
+    "category": "门诊",
+    "description": "中日友好挂号",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T06:07:00.990096+00:00"
+  },
+  {
+    "id": "033d8a0c-d684-48f1-8e14-dd3eed1dd5b2",
+    "amount": 0.92,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T09:38:29.521672+00:00"
+  },
+  {
+    "id": "a6282165-b9df-4c7b-971b-a8c484c5f06e",
+    "amount": 15.2,
+    "category": "超市/买菜/水果",
+    "description": "拼多多",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T00:50:38.596795+00:00"
+  },
+  {
+    "id": "a03930ab-ca70-451e-a2b0-89381374aff6",
+    "amount": 14.25,
+    "category": "超市/买菜/水果",
+    "description": "拼多多",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T00:51:06.122955+00:00"
+  },
+  {
+    "id": "271784a3-3c3c-4b59-b4f3-50b563aa414b",
+    "amount": 81.0,
+    "category": "餐饮",
+    "description": "小霸虾",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T06:09:24.819739+00:00"
+  },
+  {
+    "id": "b80c87a8-e5b1-43bd-98c5-bec186311187",
+    "amount": 27.63,
+    "category": "门诊",
+    "description": "中日友好开药",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T06:06:49.393659+00:00"
+  },
+  {
+    "id": "d3efedbf-d7a4-485a-bf8f-675906bb955f",
+    "amount": 9.73,
+    "category": "超市/买菜/水果",
+    "description": "便利蜂",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T06:06:30.120168+00:00"
+  },
+  {
+    "id": "3e692077-bafd-4745-9bba-0c288ebfb5ed",
+    "amount": 1.02,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T21:17:06.307054+00:00"
+  },
+  {
+    "id": "7b3b851e-92d8-4287-a2eb-62855fdab26c",
+    "amount": 24.8,
+    "category": "超市/买菜/水果",
+    "description": "拼多多",
+    "transaction_date": "2026-12-08",
+    "created_at": "2026-12-08T11:15:17.881781+00:00"
+  },
+  {
+    "id": "550e5ab1-285f-4dc7-a62d-88383292c42d",
+    "amount": 31.09,
+    "category": "超市/买菜/水果",
+    "description": "德凤",
+    "transaction_date": "2026-12-07",
+    "created_at": "2026-12-07T09:12:19.381719+00:00"
+  },
+  {
+    "id": "bf0c58f3-bd53-4604-a99b-4b0476ed3faa",
+    "amount": 6.77,
+    "category": "超市/买菜/水果",
+    "description": "盒马",
+    "transaction_date": "2026-12-07",
+    "created_at": "2026-12-07T09:12:40.302557+00:00"
+  },
+  {
+    "id": "d3fd2b38-f300-42a4-92ae-e8e7b3d712d7",
+    "amount": 15.5,
+    "category": "餐饮",
+    "description": "老乡鸡",
+    "transaction_date": "2026-12-07",
+    "created_at": "2026-12-07T09:13:25.052162+00:00"
+  },
+  {
+    "id": "e570f1a6-7cc1-41d8-a6cd-3e50ae53443c",
+    "amount": 1.12,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-07",
+    "created_at": "2026-12-07T20:50:04.735827+00:00"
+  },
+  {
+    "id": "8efbbe8f-ccb2-4d04-baf7-51c7b9f20e53",
+    "amount": 5.72,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-07",
+    "created_at": "2026-12-11T08:09:13.382044+00:00"
+  },
+  {
+    "id": "4369de3b-d53f-43b8-98b3-188399de78b5",
+    "amount": 6.64,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-07",
+    "created_at": "2026-12-11T08:09:42.790734+00:00"
+  },
+  {
+    "id": "017fb110-911b-45f2-af76-c90373076977",
+    "amount": 18.71,
+    "category": "超市/买菜/水果",
+    "description": "盒马",
+    "transaction_date": "2026-12-06",
+    "created_at": "2026-12-06T09:33:10.272637+00:00"
+  },
+  {
+    "id": "337aae6b-f6b0-4b1f-9ee5-a923fa51950a",
+    "amount": 2.0,
+    "category": "餐饮",
+    "description": "全时咖啡",
+    "transaction_date": "2026-12-06",
+    "created_at": "2026-12-06T09:31:20.184211+00:00"
+  },
+  {
+    "id": "6958c564-45e1-4823-ad9c-54854c40a4ae",
+    "amount": 5.72,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-06",
+    "created_at": "2026-12-11T08:10:05.118743+00:00"
+  },
+  {
+    "id": "1dd0f86a-c38e-4c7e-81cc-f11ab5ea3c3f",
+    "amount": 4.0,
+    "category": "快递费",
+    "description": null,
+    "transaction_date": "2026-12-06",
+    "created_at": "2026-12-08T06:08:46.63513+00:00"
+  },
+  {
+    "id": "212ef9f2-9c08-4fef-89f2-02c7568c49dc",
+    "amount": 39.46,
+    "category": "衣服鞋包",
+    "description": "跑步垫",
+    "transaction_date": "2026-12-06",
+    "created_at": "2026-12-08T00:51:40.847967+00:00"
+  },
+  {
+    "id": "7ea7bfb4-72e3-4420-8770-ed2282adb106",
+    "amount": 12.51,
+    "category": "超市/买菜/水果",
+    "description": "盒马",
+    "transaction_date": "2026-12-06",
+    "created_at": "2026-12-06T10:38:51.151023+00:00"
+  },
+  {
+    "id": "c649850c-1db1-4fc1-874e-3cfb2c786a6c",
+    "amount": 0.73,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-06",
+    "created_at": "2026-12-06T09:32:14.129838+00:00"
+  },
+  {
+    "id": "bf8cd1e9-e6b6-488d-8577-31e60411f790",
+    "amount": 6.92,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-05",
+    "created_at": "2026-12-11T08:10:16.231019+00:00"
+  },
+  {
+    "id": "ca9c6bdc-4554-48d7-ae9a-a8bd2e891ec0",
+    "amount": 6.24,
+    "category": "超市/买菜/水果",
+    "description": "澳洲燕麦麸皮",
+    "transaction_date": "2026-12-05",
+    "created_at": "2026-12-11T08:10:38.879067+00:00"
+  },
+  {
+    "id": "d8f83f3b-a300-4359-8bf7-d08a4cf07176",
+    "amount": 26.24,
+    "category": "文具",
+    "description": "木材原料",
+    "transaction_date": "2026-12-05",
+    "created_at": "2026-12-06T09:31:05.597649+00:00"
+  },
+  {
+    "id": "71ffb902-aa06-4ab3-a052-34895435f9cd",
+    "amount": 34.9,
+    "category": "超市/买菜/水果",
+    "description": "京东",
+    "transaction_date": "2026-12-05",
+    "created_at": "2026-12-05T03:16:30.87599+00:00"
+  },
+  {
+    "id": "e0e0e4fd-12a5-4cf8-b0fb-dc69f0c5fa84",
+    "amount": 73.04,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-05",
+    "created_at": "2026-12-05T02:31:19.630387+00:00"
+  },
+  {
+    "id": "3d68e0c7-0460-4c8f-8168-c211718bbf95",
+    "amount": 30.66,
+    "category": "药品",
+    "description": "阿斯美",
+    "transaction_date": "2026-12-05",
+    "created_at": "2026-12-05T00:18:01.379494+00:00"
+  },
+  {
+    "id": "0a946b76-b87b-43ec-8949-75003960a715",
+    "amount": 45.82,
+    "category": "超市/买菜/水果",
+    "description": "德凤",
+    "transaction_date": "2026-12-04",
+    "created_at": "2026-12-04T07:40:07.792988+00:00"
+  },
+  {
+    "id": "05ad1117-d770-498b-b1fc-8162d4dffae2",
+    "amount": 0.82,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-04",
+    "created_at": "2026-12-04T11:35:10.989629+00:00"
+  },
+  {
+    "id": "504e09cf-a78c-4a57-81ca-76834ad1df15",
+    "amount": 31.45,
+    "category": "药品",
+    "description": "整肠生（地衣芽孢杆菌）",
+    "transaction_date": "2026-12-04",
+    "created_at": "2026-12-04T07:39:07.228968+00:00"
+  },
+  {
+    "id": "3fe4c21f-f2f0-4dce-88df-f04515ba34ce",
+    "amount": 11.57,
+    "category": "餐饮",
+    "description": "华莱士全鸡",
+    "transaction_date": "2026-12-04",
+    "created_at": "2026-12-04T07:37:11.687997+00:00"
+  },
+  {
+    "id": "3c3dc226-6681-4b08-a510-101822fe75db",
+    "amount": 69.8,
+    "category": "餐饮",
+    "description": "龙哥自助小火锅",
+    "transaction_date": "2026-12-04",
+    "created_at": "2026-12-04T07:35:52.146388+00:00"
+  },
+  {
+    "id": "09691c69-decb-4b32-95a3-16e99c85b131",
+    "amount": 1.02,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-04",
+    "created_at": "2026-12-03T20:20:34.047589+00:00"
+  },
+  {
+    "id": "c4d86246-9063-4e06-a42a-902d0b2e8daa",
+    "amount": 10.4,
+    "category": "餐饮",
+    "description": "麦当劳",
+    "transaction_date": "2026-12-03",
+    "created_at": "2026-12-03T09:16:33.710319+00:00"
+  },
+  {
+    "id": "9d45d863-8969-4787-b2ef-038d45eeb608",
+    "amount": 40.28,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-03",
+    "created_at": "2026-12-03T05:48:24.964536+00:00"
+  },
+  {
+    "id": "0d05cf47-5b1d-40a6-904e-3ab3c11a7ba2",
+    "amount": 0.72,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-02",
+    "created_at": "2026-12-02T13:10:20.079712+00:00"
+  },
+  {
+    "id": "a0614689-1083-460a-b2e0-fdce57448f14",
+    "amount": 30.39,
+    "category": "药品",
+    "description": "水飞蓟宾葡甲胺片",
+    "transaction_date": "2026-12-02",
+    "created_at": "2026-12-02T13:10:56.156398+00:00"
+  },
+  {
+    "id": "fd0adc3c-367d-49b5-a1bf-76008cc8f6c0",
+    "amount": 11.64,
+    "category": "超市/买菜/水果",
+    "description": "沃尔玛",
+    "transaction_date": "2026-12-02",
+    "created_at": "2026-12-02T07:31:32.356569+00:00"
+  },
+  {
+    "id": "5b2dcaae-67ea-457e-a91f-80747dbbcb13",
+    "amount": 0.78,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-02",
+    "created_at": "2026-12-02T07:31:03.883199+00:00"
+  },
+  {
+    "id": "88d4ec28-f90b-4065-991e-28c00260f596",
+    "amount": 34.21,
+    "category": "超市/买菜/水果",
+    "description": "七鲜",
+    "transaction_date": "2026-12-02",
+    "created_at": "2026-12-02T07:30:06.637357+00:00"
+  },
+  {
+    "id": "d45851cf-7819-432f-bdba-a6c8aec3f806",
+    "amount": 37.26,
+    "category": "超市/买菜/水果",
+    "description": "德凤",
+    "transaction_date": "2026-12-01",
+    "created_at": "2026-12-01T08:16:44.543737+00:00"
+  },
+  {
+    "id": "13649314-5a53-4521-ad5a-a75e2e133559",
+    "amount": 12.05,
+    "category": "超市/买菜/水果",
+    "description": "德凤",
+    "transaction_date": "2026-12-01",
+    "created_at": "2026-12-01T08:16:19.585352+00:00"
+  },
+  {
+    "id": "44184f06-e472-4b57-b7d9-974b6212e21a",
+    "amount": 58.1,
+    "category": "药品",
+    "description": "安素 肠内营养粉剂",
+    "transaction_date": "2026-12-01",
+    "created_at": "2026-12-01T10:19:50.850813+00:00"
+  },
+  {
+    "id": "4345f0d2-e555-497d-818b-fc2c810a8640",
+    "amount": 29.23,
+    "category": "药品",
+    "description": "莫匹罗星软膏",
+    "transaction_date": "2026-12-01",
+    "created_at": "2026-12-01T01:31:47.502786+00:00"
+  },
+  {
+    "id": "6f5e4c22-bc70-49e3-80a1-cee739877f5b",
+    "amount": 1.02,
+    "category": "充电",
+    "description": null,
+    "transaction_date": "2026-12-01",
+    "created_at": "2026-12-01T20:18:40.342854+00:00"
+  }
+]

@@ -4,6 +4,12 @@
 const SUPABASE_URL = "https://hbrexhinhcqcczehtjyz.supabase.co"; //修正 Supabase URL 去掉多余的 /rest/v1/ 路径
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhicmV4aGluaGNxY2N6ZWh0anl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMjM4NDEsImV4cCI6MjEwODc5OTg0MX0.Wnj5jVlmy-KJP2UhMtbwAjaOhVihk0021X-YV_tgqbg";
 
+// 已归档月份：数据从静态 JSON 读取，不再查询数据库（归档月份只读）。
+// 使用 python3 scripts/export_month.py --month YYYY-MM 导出对应文件。
+const ARCHIVE_MONTHS = {
+  "2026-12": "data/2026-12.json",
+};
+
 // ------------------------------------------------------------
 //  安全模型（方案 B：Supabase Auth 真账户 + RLS 守门）：
 //  - 匿名（anon key）读不到任何数据；
@@ -17,7 +23,6 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 //    category character varying(10) not null,
 //    description text null,
 //    transaction_date date not null default CURRENT_DATE,
-//    last_editor character varying(255) null,
 //    created_at timestamptz null default now(),
 //    constraint transactions_pkey primary key (id)
 //  );

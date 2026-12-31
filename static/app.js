@@ -33,7 +33,8 @@ const ICON_CLOSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
 
 const $ = (id) => document.getElementById(id);
 let viewYear, viewMonth; // viewMonth: 1-12
-let monthRows = []; // 当前月份从数据库加载的全部记录
+let monthRows = []; // 当前月份从数据库或归档文件加载的全部记录
+let monthLoadToken = 0;
 let categoryFilter = ""; // 表头分类筛选，空字符串表示全部分类
 let editingId = null;
 let appReady = false;
@@ -57,6 +58,30 @@ function esc(s) {
 }
 function monthKey(y, m) { return `${y}-${pad(m)}`; }
 function monthText(y, m) { return `${y} 年 ${m} 月`; }
+function isArchivedMonth(key) {
+  return Object.prototype.hasOwnProperty.call(ARCHIVE_MONTHS, key);
+}
+function compareRows(a, b) {
+  const da = String(a.transaction_date || ""), db = String(b.transaction_date || "");
+  if (da !== db) return da < db ? 1 : -1;
+  const ca = String(a.created_at || ""), cb = String(b.created_at || "");
+  if (ca !== cb) return ca < cb ? 1 : -1;
+  return 0;
+}
+async function loadArchivedRows(key) {
+  const res = await fetch(ARCHIVE_MONTHS[key]);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  return Array.isArray(data) ? data : [];
+}
+function excludeArchivedMonths(query) {
+  const clauses = Object.keys(ARCHIVE_MONTHS).map((key) => {
+    const [y, m] = key.split("-").map(Number);
+    const last = new Date(y, m, 0).getDate();
+    return `(transaction_date.lt.${key}-01,transaction_date.gt.${key}-${pad(last)})`;
+  });
+  return clauses.length ? query.or(clauses.join(",")) : query;
+}
 function isReportHash() { return location.hash.startsWith("#report"); }
 function reportHashMonth() {
   const match = location.hash.match(/^#report\/(\d{4})-(\d{1,2})$/);
@@ -253,11 +278,12 @@ async function showReport() {
 
 async function ensureReportData() {
   if (!reportMonthsDirty && reportRowsCache) return;
-  const { data, error } = await sb
-    .from("transactions")
-    .select("transaction_date, amount, category");
+  const { data, error } = await excludeArchivedMonths(
+    sb.from("transactions").select("transaction_date, amount, category")
+  );
   if (error) throw error;
-  reportRowsCache = data || [];
+  const archived = await Promise.all(Object.keys(ARCHIVE_MONTHS).map(loadArchivedRows));
+  reportRowsCache = [...(data || []), ...archived.flat()];
   const totals = new Map();
   reportRowsCache.forEach((r) => {
     const amount = Number(r.amount) || 0;
@@ -354,9 +380,33 @@ function renderReportRows(rows) {
 
 // ---------- 加载与渲染 ----------
 async function loadMonth() {
-  const start = `${viewYear}-${pad(viewMonth)}-01`;
+  const token = ++monthLoadToken;
+  const key = monthKey(viewYear, viewMonth);
+  const archived = isArchivedMonth(key);
+  $("addForm").classList.toggle("hidden", archived);
+  $("archiveNotice").textContent = archived ? `${monthText(viewYear, viewMonth)}数据已归档，仅供查看。` : "";
+  $("archiveNotice").classList.toggle("hidden", !archived);
+
+  if (archived) {
+    try {
+      const rows = await loadArchivedRows(key);
+      if (token !== monthLoadToken) return;
+      monthRows = rows
+        .filter((r) => r.transaction_date && String(r.transaction_date).slice(0, 7) === key)
+        .sort(compareRows);
+      renderRows(visibleRows());
+    } catch (err) {
+      if (token !== monthLoadToken) return;
+      monthRows = [];
+      renderRows([]);
+      alert("归档数据加载失败：" + err.message);
+    }
+    return;
+  }
+
+  const start = `${key}-01`;
   const last = new Date(viewYear, viewMonth, 0).getDate();
-  const end = `${viewYear}-${pad(viewMonth)}-${pad(last)}`;
+  const end = `${key}-${pad(last)}`;
 
   const { data, error } = await sb
     .from("transactions")
@@ -366,6 +416,7 @@ async function loadMonth() {
     .order("transaction_date", { ascending: false })
     .order("created_at", { ascending: false });
 
+  if (token !== monthLoadToken) return;
   if (error) { alert("加载失败：" + error.message); return; }
   monthRows = data || [];
   renderRows(visibleRows());
@@ -394,12 +445,15 @@ function renderRows(rows) {
   if (!rows.length) {
     emptyHint.textContent = categoryFilter
       ? `${categoryLabel(categoryFilter)}本月没有记录，可在「分类」下拉框选择全部分类。`
-      : "本月还没有记录，在下面添加第一笔吧。";
+      : (isArchivedMonth(monthKey(viewYear, viewMonth))
+        ? "归档文件中没有本月的记录。"
+        : "本月还没有记录，在下面添加第一笔吧。");
   }
 }
 
 function renderRow(r) {
   const tr = document.createElement("tr");
+  const archived = isArchivedMonth(monthKey(viewYear, viewMonth));
   if (editingId === r.id) {
     tr.innerHTML = `
       <td><input type="date" class="e_date" value="${esc(r.transaction_date)}"></td>
@@ -417,11 +471,13 @@ function renderRow(r) {
       <td class="num">${Number(r.amount).toFixed(2)}</td>
       <td class="desc">${esc(r.description)}</td>
       <td><span class="actions">${
-        isLocked(r.transaction_date)
-          ? `<span class="lock" title="三天前的数据不可修改">已锁定</span>`
-          : `<button class="edit" title="编辑" aria-label="编辑">${ICON_EDIT}</button><button class="del" title="删除" aria-label="删除">${ICON_DEL}</button>`
+        archived
+          ? `<span class="lock" title="归档数据不可修改">已归档</span>`
+          : (isLocked(r.transaction_date)
+            ? `<span class="lock" title="三天前的数据不可修改">已锁定</span>`
+            : `<button class="edit" title="编辑" aria-label="编辑">${ICON_EDIT}</button><button class="del" title="删除" aria-label="删除">${ICON_DEL}</button>`)
       }</span></td>`;
-    if (!isLocked(r.transaction_date)) {
+    if (!archived && !isLocked(r.transaction_date)) {
       tr.querySelector(".edit").onclick = () => { editingId = r.id; loadMonth(); };
       tr.querySelector(".del").onclick = () => onDelete(r);
     }
@@ -432,12 +488,12 @@ function renderRow(r) {
 // ---------- 增删改 ----------
 async function onAdd(e) {
   e.preventDefault();
+  if (isArchivedMonth(monthKey(viewYear, viewMonth))) return;
   const payload = {
     amount: parseFloat($("f_amount").value),
     category: $("f_category").value,
     description: $("f_desc").value.trim() || null,
     transaction_date: $("f_date").value,
-    last_editor: currentUser ? currentUser.email : null,
   };
   const { error } = await sb.from("transactions").insert(payload);
   if (error) { alert("添加失败：" + error.message); return; }
@@ -465,7 +521,6 @@ async function onSave(r, tr) {
     category: tr.querySelector(".e_category").value,
     description: tr.querySelector(".e_desc").value.trim() || null,
     transaction_date: tr.querySelector(".e_date").value,
-    last_editor: currentUser ? currentUser.email : null,
   };
   const { error } = await sb.from("transactions").update(payload).eq("id", r.id);
   if (error) { alert("保存失败：" + error.message); return; }

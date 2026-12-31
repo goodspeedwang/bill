@@ -14,7 +14,6 @@
 - 月度报表按分类汇总金额、笔数与占比；顶栏下拉框可切换有金额记录的月份，也支持直接打开 `#report/YYYY-MM`
 - 新增、编辑、删除每一笔收支记录；三天前的数据自动锁定，不可修改或删除
 - 预设分类在下拉框和账单表格中均带图标，当前顺序：超市/买菜/水果、充电、药品、门诊、餐饮、交通、学校餐费、日用品、零花、快递费、停车/洗车、文具、图书、电影、衣服鞋包、礼品（可在 `static/app.js` 的 `CATEGORIES` 调整）
-- 页面不展示“修改人”，数据库仍会写入 `last_editor`
 
 ## 技术栈
 
@@ -30,7 +29,9 @@
 | `static/` | 静态资源目录 |
 | `static/styles.css` | 主页与月度报表样式 |
 | `static/app.js` | 认证、月份导航、记录的增删改、月度报表汇总与路由 |
-| `static/config.js` | Supabase 连接配置与安全模型说明（需自行修改） |
+| `static/config.js` | Supabase 连接配置、归档月份配置与安全模型说明（需自行修改） |
+| `data/YYYY-MM.json` | 已归档月份的静态账单数据（如 `data/2026-12.json`），页面只读，不再从数据库读取 |
+| `scripts/export_month.py` | 从 Supabase 导出指定月份数据到 `data/` 的脚本 |
 | `favorite.ico` | 站点图标（金色五角星） |
 | `CNAME` | 自定义域名（GitHub Pages 部署用） |
 
@@ -61,7 +62,6 @@ python3 -m http.server 8000
      category character varying(10) not null,
      description text null,
      transaction_date date not null default CURRENT_DATE,
-     last_editor character varying(255) null,
      created_at timestamptz null default now(),
      constraint transactions_pkey primary key (id)
    );
@@ -86,6 +86,20 @@ python3 -m http.server 8000
 
 如需「每人只看自己的账」，给表加 `user_id uuid default auth.uid()`，
 并将策略改为 `USING (user_id = auth.uid())`（详见 `config.js` 注释）。
+
+## 历史月份归档
+
+已归档月份的数据存放在 `data/YYYY-MM.json`，账单页与月度报表均只从静态文件读取，不再查询数据库中该月份的记录；归档月份只读（隐藏新增表单，记录不可编辑/删除）。
+
+导出命令（无需第三方依赖，仅 Python 3）：
+
+```bash
+python3 scripts/export_month.py --month 2026-12
+```
+
+脚本会提示输入登录邮箱和密码（也可通过 `SUPABASE_EMAIL`、`SUPABASE_PASSWORD` 环境变量传入），并将结果写入 `data/2026-12.json`。新增归档月份时，先在 `static/config.js` 的 `ARCHIVE_MONTHS` 中添加映射，再执行上述导出命令。
+
+数据库里对应月份的记录可在确认导出文件无误后自行删除，页面不会受影响。
 
 ## 部署
 
